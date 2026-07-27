@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitation Patrick ❤️ Rony</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    margin:0;
+    background:linear-gradient(135deg,#fff,#ffe5e5);
+    color:#8b0000;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+.container{
+    max-width:450px;
+    margin:30px auto;
+    background:white;
+    padding:25px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+h1{
+    color:#d10000;
+}
+
+.heart{
+    font-size:60px;
+    animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+    50%{transform:scale(1.2);}
+}
+
+button{
+    width:90%;
+    padding:15px;
+    margin:10px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.yes{
+    background:#d10000;
+    color:white;
+}
+
+.no{
+    background:#ddd;
+    position:relative;
+}
+
+.option{
+    text-align:left;
+    background:#fff0f0;
+    padding:12px;
+    margin:8px;
+    border-radius:15px;
+}
+
+.hidden{
+    display:none;
+}
+
+.card{
+    background:#fff5f5;
+    border:2px solid #d10000;
+    border-radius:20px;
+    padding:20px;
+}
+
+.heart-fall{
+    position:fixed;
+    top:-10px;
+    animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(100vh);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="page1">
+
+<div class="heart">❤️</div>
+
+<h1>Pour Rony ❤️</h1>
+
+<p>
+Salut Rony 😊<br><br>
+J'aimerais passer un moment spécial avec toi...
+<br><br>
+Acceptes-tu mon invitation au Cinéma Climax ?
+</p>
+
+<button class="yes" onclick="nextPage(2)">
+❤️ Oui, avec plaisir
+</button>
+
+<button class="no" id="noBtn">
+🙈 Non
+</button>
+
+</div>
+
+
+
+<div id="page2" class="hidden">
+
+<h1>🎬 Choisis le film</h1>
+
+<div class="option">
+<input type="radio" name="film" value="Vaiana"> Vaiana (05 août)
+</div>
+
+<div class="option">
+<input type="radio" name="film" value="L'Odyssée"> L'Odyssée (06 août)
+</div>
+
+<div class="option">
+<input type="radio" name="film" value="Super Girl"> Super Girl (07 août)
+</div>
+
+<button class="yes" onclick="nextPage(3)">
+Continuer
+</button>
+
+</div>
+
+
+
+<div id="page3" class="hidden">
+
+<h1>🍟 Qu'aimerais-tu manger ?</h1>
+
+<div class="option">
+<input type="checkbox" value="Pop-corn" class="food"> 🍿 Pop-corn
+</div>
+
+<div class="option">
+<input type="checkbox" value="Frites" class="food"> 🍟 Frites
+</div>
+
+<div class="option">
+<input type="checkbox" value="Tacos" class="food"> 🌮 Tacos
+</div>
+
+<button class="yes" onclick="nextPage(4)">
+Continuer
+</button>
+
+</div>
+
+
+
+<div id="page4" class="hidden">
+
+<h1>🥤 Ta boisson</h1>
+
+<div class="option">
+<input type="radio" name="drink" value="Coca-Cola"> Coca-Cola
+</div>
+
+<div class="option">
+<input type="radio" name="drink" value="Sprite"> Sprite
+</div>
+
+<div class="option">
+<input type="radio" name="drink" value="Fanta"> Fanta
+</div>
+
+<div class="option">
+<input type="radio" name="drink" value="Jus"> Jus
+</div>
+
+<button class="yes" onclick="nextPage(5)">
+Continuer
+</button>
+
+</div>
+
+
+
+
+<div id="page5" class="hidden">
+
+<h1>📅 Choisis le jour</h1>
+
+<div class="option">
+<input type="radio" name="date" value="05 août"> 05 août
+</div>
+
+<div class="option">
+<input type="radio" name="date" value="06 août"> 06 août
+</div>
+
+<div class="option">
+<input type="radio" name="date" value="07 août"> 07 août
+</div>
+
+
+<h1>🕒 Heure</h1>
+
+<div class="option">
+<input type="radio" name="time" value="12h-14h"> 12h - 14h
+</div>
+
+<div class="option">
+<input type="radio" name="time" value="14h-16h"> 14h - 16h
+</div>
+
+<div class="option">
+<input type="radio" name="time" value="16h-18h"> 16h - 18h
+</div>
+
+
+<button class="yes" onclick="finish()">
+💌 Confirmer
+</button>
+
+</div>
+
+
+
+
+<div id="page6" class="hidden">
+
+<div class="heart">❤️</div>
+
+<h1>Rendez-vous confirmé !</h1>
+
+<div class="card">
+
+<p>
+👩 Rony<br>
+👨 Patrick
+</p>
+
+<p>
+📍 Cinéma Climax
+</p>
+
+<p id="result"></p>
+
+</div>
+
+<p>
+J'ai hâte de partager ce moment avec toi ❤️
+</p>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+function nextPage(n){
+
+document.querySelectorAll(".container > div").forEach(e=>{
+e.classList.add("hidden");
+});
+
+document.getElementById("page"+n).classList.remove("hidden");
+
+}
+
+
+
+document.getElementById("noBtn").onclick=function(){
+
+this.style.left=Math.random()*200+"px";
+this.style.top=Math.random()*200+"px";
+
+}
+
+
+
+function finish(){
+
+let film=document.querySelector('input[name="film"]:checked')?.value || "Non choisi";
+
+let foods=[];
+document.querySelectorAll(".food:checked").forEach(x=>{
+foods.push(x.value);
+});
+
+let drink=document.querySelector('input[name="drink"]:checked')?.value || "Non choisi";
+
+let date=document.querySelector('input[name="date"]:checked')?.value || "Non choisi";
+
+let time=document.querySelector('input[name="time"]:checked')?.value || "Non choisi";
+
+
+document.getElementById("result").innerHTML=
+
+"🎬 Film : "+film+
+"<br>🍟 Nourriture : "+foods.join(", ")+
+"<br>🥤 Boisson : "+drink+
+"<br>📅 Date : "+date+
+"<br>🕒 Heure : "+time;
+
+
+nextPage(6);
+
+
+for(let i=0;i<30;i++){
+
+let h=document.createElement("div");
+
+h.innerHTML="❤️";
+
+h.className="heart-fall";
+
+h.style.left=Math.random()*100+"%";
+
+h.style.animationDuration=(2+Math.random()*3)+"s";
+
+document.body.appendChild(h);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
